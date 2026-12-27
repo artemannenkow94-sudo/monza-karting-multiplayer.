@@ -222,10 +222,15 @@ gltfLoader.load('./monza_sodi_style_kart.glb',gltf=>{
       o.castShadow=true;
       o.receiveShadow=true;
       if(o.material){
-        const mats=Array.isArray(o.material)?o.material:[o.material];
-        o.material=mats.map(m=>{const c=m.clone();c.side=THREE.DoubleSide;return c;});
-        if(!Array.isArray(o.material))o.material=o.material[0];
-      }
+  const wasArray=Array.isArray(o.material);
+  const mats=wasArray?o.material:[o.material];
+  const cloned=mats.map(m=>{
+    const c=m.clone();
+    c.side=THREE.DoubleSide;
+    return c;
+  });
+  o.material=wasArray?cloned:cloned[0];
+}
     }
   });
   models.forEach(root=>{

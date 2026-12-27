@@ -251,6 +251,14 @@ gltfLoader.load('./monza_sodi_style_kart.glb',gltf=>{
       clone.position.y-=bounds.min.y/root.scale.y;
     }
 
+    root.updateMatrixWorld(true);
+    const debugBounds = new THREE.Box3().setFromObject(clone);
+    const debugSize = new THREE.Vector3();
+    const debugCenter = new THREE.Vector3();
+    debugBounds.getSize(debugSize);
+    debugBounds.getCenter(debugCenter);
+    console.log("KART DEBUG", {min:debugBounds.min.toArray(), max:debugBounds.max.toArray(), size:debugSize.toArray(), center:debugCenter.toArray(), scale:root.scale.toArray()});
+
     // Wheel animation is intentionally disabled until each pivot axis
     // can be identified correctly; this prevents the propeller effect.
     root.userData.wheels=[];
